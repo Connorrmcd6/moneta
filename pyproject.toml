@@ -1,0 +1,27 @@
+[project]
+name = "budget-tool"
+version = "0.1.0"
+description = "A local-first personal budget dashboard"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "flake8>=7.5.0",
+    "isort>=9.0.2",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pyinstaller>=6.22.3",
+]
+
+[tool.uv]
+python-preference = "only-system"
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

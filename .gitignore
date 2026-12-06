@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+*.py[cod]
+budget.sqlite3
+budget.sqlite3-shm
+budget.sqlite3-wal
+source/
+node_modules/
+dist/
+out/
+build/
+*.spec
+.DS_Store
+.antigravitycli/

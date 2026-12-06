@@ -1,0 +1,29 @@
+{
+  "name": "moneta-budget",
+  "version": "1.0.0",
+  "description": "Local-first personal budget desktop app",
+  "main": "frontend/electron/main.cjs",
+  "scripts": {
+    "start": "electron-forge start",
+    "build:backend": "uv run python backend/scripts/build_backend.py",
+    "prepackage": "npm run build:backend",
+    "package": "electron-forge package",
+    "make": "npm run build:backend && electron-forge make",
+    "format": "prettier --write frontend/electron frontend/renderer site docs/images forge.config.cjs package.json .prettierrc.json README.md docs/README.md",
+    "format:check": "prettier --check frontend/electron frontend/renderer site docs/images forge.config.cjs package.json .prettierrc.json README.md docs/README.md"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
+    "electron": "^45.6.1",
+    "prettier": "^3.10.2"
+  },
+  "overrides": {
+    "tar": "^8.1.3"
+  },
+  "productName": "Moneta"
+}

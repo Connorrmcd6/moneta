@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Moneta: Money, in focus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/renderer/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-icon">↗</span> moneta</div>
+        <div class="workspace">Workspace</div>
+        <nav class="nav">
+          <button class="active" data-view="overview"><span class="icon">◫</span>Overview</button
+          ><button data-view="transactions"><span class="icon">⇄</span>Transactions</button
+          ><button data-view="analysis"><span class="icon">▤</span>Analysis</button
+          ><button data-view="rules"><span class="icon">⌘</span>Rules</button
+          ><button data-view="budgets"><span class="icon">◷</span>Budgets</button
+          ><button data-view="categories"><span class="icon">◇</span>Categories</button>
+        </nav>
+        <button type="button" class="nav-reset" onclick="resetAppData()">
+          <span class="icon">↺</span>Reset data
+        </button>
+        <div class="sidebar-bottom">
+          <div class="account">
+            <div class="avatar" aria-hidden="true"><span>↗</span></div>
+            <div><strong>My finances</strong><small>Stored on this device</small></div>
+          </div>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topline">
+          <div>
+            <div class="eyebrow" id="today"></div>
+            <h1 id="page-title">Your money, in focus.</h1>
+          </div>
+          <div class="top-actions">
+            <div id="period-controls" class="period-controls">
+              <div class="month-picker">
+                <button
+                  type="button"
+                  class="month-arrow"
+                  aria-label="Previous month"
+                  onclick="shiftMonth(-1)"
+                >
+                  ‹</button
+                ><span class="period" id="period"></span
+                ><button
+                  type="button"
+                  id="next-month"
+                  class="month-arrow"
+                  aria-label="Next month"
+                  onclick="shiftMonth(1)"
+                >
+                  ›
+                </button>
+              </div>
+              <button
+                type="button"
+                id="current-month"
+                class="btn secondary"
+                onclick="goToCurrentMonth()"
+              >
+                Current month
+              </button>
+            </div>
+            <button class="btn" onclick="document.querySelector('#file').click()">
+              ↑ &nbsp;Import CSV</button
+            ><input id="file" class="upload-input" type="file" accept=".csv,text/csv" />
+          </div>
+        </header>
+        <section id="overview" class="section active">
+          <div class="cards" id="summary"></div>
+          <div class="middle">
+            <div class="panel">
+              <div class="panel-head trend-heading">
+                <div>
+                  <span class="panel-title">Daily expenses</span>
+                  <div id="trend-caption" class="subtle"></div>
+                </div>
+                <div class="trend-tools">
+                  <div class="range-switch">
+                    <button
+                      id="trend-month-button"
+                      class="range-button active"
+                      onclick="setTrendWindow('month')"
+                    >
+                      Month</button
+                    ><button
+                      id="trend-week-button"
+                      class="range-button"
+                      onclick="setTrendWindow('week')"
+                    >
+                      Week
+                    </button>
+                  </div>
+                  <div id="week-nav" class="week-nav" hidden>
+                    <button
+                      id="week-prev"
+                      class="week-arrow"
+                      aria-label="Previous week"
+                      onclick="shiftWeek(-1)"
+                    >
+                      ‹</button
+                    ><span id="week-label"></span
+                    ><button
+                      id="week-next"
+                      class="week-arrow"
+                      aria-label="Next week"
+                      onclick="shiftWeek(1)"
+                    >
+                      ›
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas
+                  id="trend-chart"
+                  role="img"
+                  aria-label="Daily expense bar chart. Hover or click a day to view its transactions."
+                ></canvas>
+              </div>
+              <div class="legend">
+                <span><i class="dot"></i>Daily expenses</span>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Where it goes</span
+                ><span class="subtle" id="breakdown-month"></span>
+              </div>
+              <div class="donut-content" id="breakdown"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Monthly budgets</span
+              ><button class="budget-edit" onclick="showView('budgets')">Edit →</button>
+            </div>
+            <div class="budget-list" id="budget-preview"></div>
+            <div class="muted-help">
+              Set a monthly target for each category and keep spending on track.
+            </div>
+          </div>
+        </section>
+        <section id="analysis" class="section">
+          <div class="panel analysis-toolbar">
+            <div>
+              <span class="panel-title">Spending analysis</span>
+              <div id="analysis-caption" class="subtle"></div>
+            </div>
+            <div class="analysis-controls">
+              <label class="analysis-period-label" for="analysis-period">Time frame</label>
+              <select id="analysis-period" class="cat-select">
+                <option value="month">Selected month</option>
+                <option value="3">Last 3 months</option>
+                <option value="6" selected>Last 6 months</option>
+                <option value="12">Last 12 months</option>
+                <option value="year">Selected year</option>
+                <option value="all">All time</option>
+              </select>
+            </div>
+          </div>
+          <div class="cards analysis-cards" id="analysis-summary"></div>
+          <div class="panel analysis-panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-title">Spending trend</span>
+                <div id="analysis-trend-subtitle" class="subtle"></div>
+              </div>
+              <div class="legend analysis-legend" id="analysis-trend-legend">
+                <span><i class="dot"></i>Spending</span>
+                <span><i class="dot dot-avg"></i><span id="analysis-avg-label">Average</span></span>
+              </div>
+            </div>
+            <div class="analysis-chart-wrap analysis-chart-wide">
+              <canvas
+                id="analysis-trend-chart"
+                role="img"
+                aria-label="Spending trend over the selected time frame"
+              ></canvas>
+              <div class="analysis-empty" id="analysis-trend-empty" hidden>
+                No non-excluded expenses in this period.
+              </div>
+            </div>
+          </div>
+          <div class="analysis-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-title">Where your money goes</span>
+                  <div id="analysis-category-subtitle" class="subtle"></div>
+                </div>
+                <div class="range-switch" role="group" aria-label="Category grouping">
+                  <button
+                    type="button"
+                    id="analysis-cat-grouped"
+                    class="range-button active"
+                    onclick="setAnalysisCategoryMode('grouped')"
+                  >
+                    Grouped</button
+                  ><button
+                    type="button"
+                    id="analysis-cat-detailed"
+                    class="range-button"
+                    onclick="setAnalysisCategoryMode('detailed')"
+                  >
+                    Detailed
+                  </button>
+                </div>
+              </div>
+              <div class="analysis-chart-wrap">
+                <canvas
+                  id="analysis-category-chart"
+                  role="img"
+                  aria-label="Horizontal bar chart of spending by category"
+                ></canvas>
+                <div class="analysis-empty" id="analysis-category-empty" hidden>
+                  No non-excluded expenses in this period.
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-title">Category mix over time</span>
+                  <div id="analysis-mix-subtitle" class="subtle"></div>
+                </div>
+              </div>
+              <div class="analysis-chart-wrap">
+                <canvas
+                  id="analysis-mix-chart"
+                  role="img"
+                  aria-label="Stacked bar chart of top categories over time"
+                ></canvas>
+                <div class="analysis-empty" id="analysis-mix-empty" hidden>
+                  No non-excluded expenses in this period.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="analysis-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-title">Top merchants</span>
+                  <div id="analysis-merchant-subtitle" class="subtle"></div>
+                </div>
+              </div>
+              <div class="analysis-chart-wrap">
+                <canvas
+                  id="analysis-merchant-chart"
+                  role="img"
+                  aria-label="Horizontal bar chart of top merchants by spend"
+                ></canvas>
+                <div class="analysis-empty" id="analysis-merchant-empty" hidden>
+                  No non-excluded expenses in this period.
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-title">Spending by day of week</span>
+                  <div id="analysis-weekday-subtitle" class="subtle"></div>
+                </div>
+              </div>
+              <div class="analysis-chart-wrap">
+                <canvas
+                  id="analysis-weekday-chart"
+                  role="img"
+                  aria-label="Bar chart of average spending by day of week"
+                ></canvas>
+                <div class="analysis-empty" id="analysis-weekday-empty" hidden>
+                  No non-excluded expenses in this period.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="rules" class="section">
+          <div class="panel exclusion-panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-title">Automatic exclusions</span>
+                <div class="subtle">Matching descriptions are excluded from spending totals.</div>
+              </div>
+            </div>
+            <div class="exclusion-create">
+              <input id="exclusion-pattern" placeholder="Description contains…" maxlength="100" />
+              <button class="btn" onclick="addExclusionRule()">Add rule</button>
+            </div>
+            <div id="exclusion-rules" class="exclusion-rules"></div>
+            <div class="muted-help">
+              Rules apply to new imports and matching expenses already in your tracker. Removing a
+              rule keeps existing expenses excluded.
+            </div>
+          </div>
+          <div class="panel categorization-panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-title">Automatic categorization</span>
+                <div class="subtle">
+                  Rules apply to matching expenses already imported and future imports.
+                </div>
+              </div>
+            </div>
+            <div class="merchant-rule-create">
+              <input
+                id="merchant-rule-merchant"
+                placeholder="Merchant or statement description"
+                maxlength="100"
+              />
+              <select
+                id="merchant-rule-category"
+                class="cat-select"
+                aria-label="Rule category"
+              ></select>
+              <button class="btn" onclick="addMerchantRule()">Add rule</button>
+            </div>
+            <div class="merchant-rule-list" id="merchant-rules"></div>
+            <div class="muted-help">
+              Matching uses the normalized merchant text. Changing a rule’s category updates
+              matching past expenses; removing it leaves their current categories unchanged.
+            </div>
+          </div>
+        </section>
+        <section id="transactions" class="section">
+          <div class="panel table-panel">
+            <div class="table-title">
+              <span class="panel-title"
+                >All transactions <span class="subtle" id="tx-count"></span
+              ></span>
+              <div class="table-controls">
+                <input
+                  id="search"
+                  class="tx-filter-input"
+                  placeholder="Search transactions…"
+                  aria-label="Search transactions"
+                />
+                <label class="tx-date-label" for="tx-date-from">From</label>
+                <input
+                  id="tx-date-from"
+                  class="tx-filter-input tx-date-input"
+                  type="date"
+                  aria-label="From date"
+                />
+                <label class="tx-date-label" for="tx-date-to">To</label>
+                <input
+                  id="tx-date-to"
+                  class="tx-filter-input tx-date-input"
+                  type="date"
+                  aria-label="To date"
+                />
+                <select
+                  id="tx-category-filter"
+                  class="cat-select tx-category-select"
+                  aria-label="Filter by category"
+                ></select>
+                <button
+                  type="button"
+                  id="tx-clear-filters"
+                  class="btn secondary tx-clear-btn"
+                  hidden
+                  onclick="clearTransactionFilters()"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll" style="max-height: 70vh">
+              <table>
+                <thead>
+                  <tr>
+                    <th aria-sort="descending">
+                      <button
+                        type="button"
+                        class="sort-btn"
+                        data-sort="date"
+                        onclick="toggleTransactionSort('date')"
+                      >
+                        Date <span class="sort-indicator">↓</span>
+                      </button>
+                    </th>
+                    <th>Description</th>
+                    <th aria-sort="none">
+                      <button
+                        type="button"
+                        class="sort-btn"
+                        data-sort="category"
+                        onclick="toggleTransactionSort('category')"
+                      >
+                        Category <span class="sort-indicator"></span>
+                      </button>
+                    </th>
+                    <th>Exclude</th>
+                    <th aria-sort="none" style="text-align: right">
+                      <button
+                        type="button"
+                        class="sort-btn sort-btn-right"
+                        data-sort="amount"
+                        onclick="toggleTransactionSort('amount')"
+                      >
+                        Amount <span class="sort-indicator"></span>
+                      </button>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="all-transactions"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="budgets" class="section">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Monthly category budgets</span
+              ><span class="subtle">Your targets, your pace</span>
+            </div>
+            <div class="budget-list" id="all-budgets"></div>
+            <div class="muted-help">
+              Categories without a goal are marked Not set. Choose Set budget to enter a monthly
+              amount. Progress reflects spending in the selected month.
+            </div>
+          </div>
+        </section>
+        <section id="categories" class="section">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Manage categories</span
+              ><span class="subtle">Group related categories together</span>
+            </div>
+            <div class="category-create">
+              <input id="new-category-name" placeholder="New category name" maxlength="60" /><select
+                id="new-category-parent"
+                class="cat-select"
+              ></select
+              ><button class="btn" onclick="addManagedCategory()">Add category</button>
+            </div>
+            <div class="category-table-head">
+              <span>Category</span><span>Parent category</span><span>Average monthly spend</span>
+            </div>
+            <div id="category-list" class="category-list"></div>
+            <div class="muted-help">
+              Average spend covers the full imported month range, including months with no spend.
+              Only expenses are tracked; excluded expenses are omitted. Parent averages include
+              their children. Expand a category to browse its five most recent expenses at a time.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="/renderer/dialogs.js"></script>
+    <script src="/vendor/chart.umd.min.js"></script>
+    <script src="/renderer/app.js"></script>
+    <dialog id="app-dialog" class="app-dialog"></dialog>
+  </body>
+</html>

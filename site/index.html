@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A calm, private place to understand your spending. Import a statement, make a plan, and keep your financial data on your computer."
+    />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>Moneta: Make room for what matters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Moneta home"
+        ><span class="brand-mark">↗</span>moneta</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+      <a class="header-download" href="https://github.com/jmanwillz/moneta/releases/latest"
+        >Get Moneta <span>↗</span></a
+      >
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> A clearer view of your money</div>
+          <h1>Make room for<br /><em>what matters.</em></h1>
+          <p class="intro">
+            A thoughtful, local-first budget app that turns everyday spending into a plan you can
+            feel good about.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://github.com/jmanwillz/moneta/releases/latest"
+              >Download Moneta <span>↓</span></a
+            >
+            <a class="text-link" href="#features">Take a closer look <span>↓</span></a>
+          </div>
+          <div class="platform-note">
+            <span class="platform-icon">⌘</span> Free for macOS, Windows, and Linux <i></i> Your
+            data stays on your device
+          </div>
+        </div>
+
+        <div class="product-stage" aria-label="Preview of the Moneta spending dashboard">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="app-window">
+            <aside class="mock-sidebar">
+              <div class="mock-brand"><span>↗</span> moneta</div>
+              <div class="mock-label">WORKSPACE</div>
+              <div class="mock-nav selected"><b>◫</b> Overview</div>
+              <div class="mock-nav"><b>⇄</b> Transactions</div>
+              <div class="mock-nav"><b>▤</b> Analysis</div>
+              <div class="mock-nav"><b>◷</b> Budgets</div>
+              <div class="mock-account">
+                <span>↗</span>
+                <div><strong>My finances</strong><small>Stored on this device</small></div>
+              </div>
+            </aside>
+            <div class="mock-main">
+              <div class="mock-top">
+                <div>
+                  <small>MONDAY, JUNE 16</small>
+                  <h2>Your money, in focus.</h2>
+                </div>
+                <span class="mock-month">June 2025　⌄</span>
+              </div>
+              <div class="metric-row">
+                <div class="metric">
+                  <small>INCOME</small><strong>$4,850</strong><span>↗ This month</span>
+                </div>
+                <div class="metric">
+                  <small>SPENT</small><strong>$2,184</strong><span>↓ 8% vs last month</span>
+                </div>
+                <div class="metric">
+                  <small>LEFT TO PLAN</small><strong>$2,666</strong><span>On your side</span>
+                </div>
+              </div>
+              <div class="mock-panels">
+                <div class="mock-panel chart-panel">
+                  <div class="mock-panel-head">
+                    <strong>Daily expenses</strong><small>JUNE 1 – 30</small>
+                  </div>
+                  <div class="chart">
+                    <div class="chart-grid"></div>
+                    <i style="--h: 24%"></i><i style="--h: 47%"></i><i style="--h: 32%"></i
+                    ><i style="--h: 68%"></i><i style="--h: 42%"></i><i style="--h: 82%"></i
+                    ><i style="--h: 55%"></i><i style="--h: 35%"></i><i style="--h: 62%"></i
+                    ><i style="--h: 44%"></i><i style="--h: 74%"></i><i style="--h: 39%"></i
+                    ><i style="--h: 57%"></i><i style="--h: 29%"></i><i style="--h: 67%"></i
+                    ><i style="--h: 46%"></i><i style="--h: 84%"></i><i style="--h: 53%"></i
+                    ><i style="--h: 37%"></i><i style="--h: 61%"></i><i style="--h: 43%"></i
+                    ><i style="--h: 71%"></i><i style="--h: 34%"></i><i style="--h: 51%"></i>
+                  </div>
+                  <div class="chart-labels">
+                    <span>JUN 1</span><span>JUN 15</span><span>JUN 30</span>
+                  </div>
+                </div>
+                <div class="mock-panel category-panel">
+                  <div class="mock-panel-head">
+                    <strong>Where it goes</strong><small>THIS MONTH</small>
+                  </div>
+                  <div class="donut">
+                    <div><strong>$2,184</strong><small>spent</small></div>
+                  </div>
+                  <div class="legend-list">
+                    <span><i class="lime"></i>Home <b>$840</b></span
+                    ><span><i class="mint"></i>Food <b>$620</b></span
+                    ><span><i class="sand"></i>Getting around <b>$390</b></span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-budget">
+                <div>
+                  <strong>Monthly budgets</strong><small>Keep the big picture in view</small>
+                </div>
+                <span>Groceries</span>
+                <div class="budget-track"><i></i></div>
+                <b>$420 <small>/ $600</small></b>
+              </div>
+            </div>
+          </div>
+          <div class="float-card">
+            <span>✳</span>
+            <div><strong>A little more clarity.</strong><small>One month at a time.</small></div>
+          </div>
+        </div>
+        <div class="hero-stamp">
+          <span>✳</span><small>Spend<br />with intention</small>
+        </div>
+      </section>
+
+      <section class="features section-wrap" id="features">
+        <div class="section-heading">
+          <div class="eyebrow"><span></span> Made for real life</div>
+          <h2>Less money fog.<br /><em>More forward motion.</em></h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-number">01</div>
+            <div class="feature-icon import-icon">↥</div>
+            <h3>Start with what you have</h3>
+            <p>
+              Import your bank statement in seconds. Moneta sorts out the rows and quietly skips
+              duplicates.
+            </p>
+            <div class="feature-foot">CSV IN, CLARITY OUT <span>↗</span></div>
+          </article>
+          <article class="feature-card feature-dark">
+            <div class="feature-number">02</div>
+            <div class="feature-icon rule-icon">✳</div>
+            <h3>Your categories, your rules</h3>
+            <p>
+              Shape categories around your life. Merchant rules remember your choices and make the
+              next import easier.
+            </p>
+            <div class="feature-foot">BUILT AROUND YOU <span>↗</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-number">03</div>
+            <div class="feature-icon budget-icon">◷</div>
+            <h3>Give your money a direction</h3>
+            <p>
+              Set monthly budgets, see daily spending, and spot where your money goes without the
+              guilt trip.
+            </p>
+            <div class="feature-foot">A PLAN THAT FEELS GOOD <span>↗</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="privacy-section" id="privacy">
+        <div class="privacy-art">
+          <div class="privacy-ring ring-a"></div>
+          <div class="privacy-ring ring-b"></div>
+          <div class="privacy-core"><span>↗</span></div>
+          <div class="privacy-note note-top">NO BANK CONNECTION</div>
+          <div class="privacy-note note-bottom">YOUR DEVICE. YOUR DATA.</div>
+        </div>
+        <div class="privacy-copy">
+          <div class="eyebrow"><span></span> Privacy by design</div>
+          <h2>Your finances<br />stay <em>yours.</em></h2>
+          <p>
+            Moneta works on your computer. Your transactions live in a local database, and the app
+            never connects to your bank or sends your spending to a cloud service.
+          </p>
+          <a class="text-link" href="https://github.com/jmanwillz/moneta"
+            >Explore the project on GitHub <span>↗</span></a
+          >
+        </div>
+      </section>
+
+      <section class="download-section">
+        <div class="download-spark">✳</div>
+        <div class="eyebrow"><span></span> Your next money moment</div>
+        <h2>Feel good about<br /><em>where you’re going.</em></h2>
+        <p>Get a clearer picture, one month at a time.</p>
+        <a class="button primary" href="https://github.com/jmanwillz/moneta/releases/latest"
+          >Download Moneta <span>↓</span></a
+        ><small>Free and open source · macOS · Windows · Linux</small>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#top"><span class="brand-mark">↗</span>moneta</a
+      ><span>Made for a little more peace of mind.</span
+      ><a href="https://github.com/jmanwillz/moneta">GitHub ↗</a>
+    </footer>
+    <script>
+      const themeToggle = document.querySelector('.theme-toggle');
+      const themeIcon = themeToggle.querySelector('.theme-icon');
+      const themeLabel = themeToggle.querySelector('.theme-label');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.dataset.theme = theme;
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+        themeIcon.textContent = isDark ? '☀' : '☾';
+        themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+        themeColor.content = isDark ? '#11150f' : '#f6f7f2';
+      }
+
+      const savedTheme = localStorage.getItem('moneta-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      themeToggle.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('moneta-theme', nextTheme);
+        applyTheme(nextTheme);
+      });
+    </script>
+  </body>
+</html>

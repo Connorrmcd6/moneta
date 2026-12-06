@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+  <title id="title">Moneta overview</title>
+  <desc id="desc">Sample dashboard with synthetic monthly totals, expense chart, category breakdown, and budgets.</desc>
+  <rect width="1440" height="860" rx="22" fill="#101110"/>
+  <rect width="228" height="860" rx="22" fill="#141614"/>
+  <path d="M228 0h1v860h-1z" fill="#292d29"/>
+  <rect x="28" y="28" width="31" height="31" rx="10" fill="#bef264"/>
+  <path d="m36 51 15-15m-9 0h9v9" fill="none" stroke="#1c2810" stroke-width="2"/>
+  <text x="70" y="51" fill="#edf0e9" font-family="Arial,sans-serif" font-size="19" font-weight="700">moneta</text>
+  <text x="28" y="95" fill="#697169" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">WORKSPACE</text>
+  <rect x="16" y="111" width="196" height="40" rx="9" fill="#252a23"/>
+  <g fill="#aeb5a9" font-family="Arial,sans-serif" font-size="13">
+    <text x="32" y="137" fill="#bef264">◫</text><text x="58" y="137" fill="#bef264">Overview</text>
+    <text x="32" y="188">⇄</text><text x="58" y="188">Transactions</text>
+    <text x="32" y="231">▤</text><text x="58" y="231">Analysis</text>
+    <text x="32" y="274">⌘</text><text x="58" y="274">Rules</text>
+    <text x="32" y="317">◷</text><text x="58" y="317">Budgets</text>
+    <text x="32" y="360">◇</text><text x="58" y="360">Categories</text>
+  </g>
+  <path d="M24 792h180" stroke="#292d29"/>
+  <circle cx="45" cy="824" r="16" fill="#30382a"/><path d="m38 831 14-14m-8 0h8v8" fill="none" stroke="#bef264" stroke-width="1.5"/>
+  <text x="71" y="821" fill="#edf0e9" font-family="Arial,sans-serif" font-size="12" font-weight="700">My finances</text>
+  <text x="71" y="839" fill="#858d85" font-family="Arial,sans-serif" font-size="10">Stored on this device</text>
+  <text x="274" y="47" fill="#858d85" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.2">SUNDAY, 06 DECEMBER</text>
+  <text x="274" y="82" fill="#edf0e9" font-family="Arial,sans-serif" font-size="26" font-weight="700">Your money, in focus.</text>
+  <rect x="1090" y="43" width="142" height="36" rx="8" fill="#171917" stroke="#292d29"/><text x="1110" y="66" fill="#c2c7c0" font-family="Arial,sans-serif" font-size="12">December 2026</text>
+  <rect x="1244" y="43" width="150" height="36" rx="8" fill="#bef264"/><text x="1264" y="66" fill="#202b18" font-family="Arial,sans-serif" font-size="12" font-weight="700">↑ Import CSV</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="274" y="112" width="350" height="125" rx="12" fill="#171917" stroke="#292d29"/><text x="294" y="142" fill="#858d85" font-size="12">Expenses · selected month</text><text x="294" y="190" fill="#edf0e9" font-size="30" font-weight="700">42</text><text x="294" y="215" fill="#858d85" font-size="11">Recorded expenses</text>
+    <rect x="642" y="112" width="350" height="125" rx="12" fill="#171917" stroke="#292d29"/><text x="662" y="142" fill="#858d85" font-size="12">Spent · selected month</text><text x="662" y="190" fill="#edf0e9" font-size="30" font-weight="700">R 8 460</text><text x="662" y="215" fill="#858d85" font-size="11">Across all categories</text>
+    <rect x="1010" y="112" width="384" height="125" rx="12" fill="#171917" stroke="#292d29"/><text x="1030" y="142" fill="#858d85" font-size="12">Budget remaining</text><text x="1030" y="190" fill="#edf0e9" font-size="30" font-weight="700">R 5 540</text><text x="1030" y="215" fill="#858d85" font-size="11">R 8 460 of R 14 000 used</text>
+  </g>
+  <rect x="274" y="255" width="670" height="315" rx="12" fill="#171917" stroke="#292d29"/><text x="298" y="290" fill="#edf0e9" font-family="Arial,sans-serif" font-size="15" font-weight="700">Daily expenses</text><text x="298" y="312" fill="#858d85" font-family="Arial,sans-serif" font-size="11">Daily outflow this month</text>
+  <g stroke="#292d29" stroke-width="1"><path d="M326 357h590M326 397h590M326 437h590M326 477h590M326 517h590"/><path d="M430 338v185M548 338v185M666 338v185M784 338v185M902 338v185"/></g>
+  <g fill="#bef264"><rect x="347" y="455" width="22" height="62" rx="4"/><rect x="390" y="412" width="22" height="105" rx="4"/><rect x="433" y="469" width="22" height="48" rx="4"/><rect x="476" y="382" width="22" height="135" rx="4"/><rect x="519" y="439" width="22" height="78" rx="4"/><rect x="562" y="354" width="22" height="163" rx="4"/><rect x="605" y="427" width="22" height="90" rx="4"/><rect x="648" y="395" width="22" height="122" rx="4"/><rect x="691" y="448" width="22" height="69" rx="4"/><rect x="734" y="367" width="22" height="150" rx="4"/><rect x="777" y="418" width="22" height="99" rx="4"/><rect x="820" y="390" width="22" height="127" rx="4"/><rect x="863" y="442" width="22" height="75" rx="4"/></g>
+  <text x="327" y="548" fill="#858d85" font-family="Arial,sans-serif" font-size="10">1</text><text x="570" y="548" fill="#858d85" font-family="Arial,sans-serif" font-size="10">10</text><text x="804" y="548" fill="#858d85" font-family="Arial,sans-serif" font-size="10">20</text><text x="890" y="548" fill="#858d85" font-family="Arial,sans-serif" font-size="10">30</text>
+  <rect x="962" y="255" width="432" height="315" rx="12" fill="#171917" stroke="#292d29"/><text x="986" y="290" fill="#edf0e9" font-family="Arial,sans-serif" font-size="15" font-weight="700">Where it goes</text><text x="1300" y="290" fill="#858d85" font-family="Arial,sans-serif" font-size="10">DECEMBER 2026</text>
+  <circle cx="1084" cy="415" r="77" fill="none" stroke="#30332f" stroke-width="22"/><circle cx="1084" cy="415" r="77" fill="none" stroke="#bef264" stroke-width="22" stroke-dasharray="160 324" transform="rotate(-90 1084 415)"/><circle cx="1084" cy="415" r="77" fill="none" stroke="#7fc8ab" stroke-width="22" stroke-dasharray="105 379" stroke-dashoffset="-165" transform="rotate(-90 1084 415)"/><circle cx="1084" cy="415" r="77" fill="none" stroke="#7fa4ff" stroke-width="22" stroke-dasharray="60 424" stroke-dashoffset="-275" transform="rotate(-90 1084 415)"/>
+  <text x="1042" y="414" fill="#edf0e9" font-family="Arial,sans-serif" font-size="17" font-weight="700">R 8 460</text><text x="1063" y="437" fill="#858d85" font-family="Arial,sans-serif" font-size="11">spent</text>
+  <g font-family="Arial,sans-serif" font-size="12" fill="#b9beb5"><circle cx="1202" cy="370" r="5" fill="#bef264"/><text x="1217" y="374">Home</text><text x="1350" y="374">42%</text><circle cx="1202" cy="405" r="5" fill="#7fc8ab"/><text x="1217" y="409">Food</text><text x="1350" y="409">28%</text><circle cx="1202" cy="440" r="5" fill="#7fa4ff"/><text x="1217" y="444">Transport</text><text x="1350" y="444">19%</text><circle cx="1202" cy="475" r="5" fill="#e6c46a"/><text x="1217" y="479">Other</text><text x="1350" y="479">11%</text></g>
+  <rect x="274" y="588" width="1120" height="235" rx="12" fill="#171917" stroke="#292d29"/><text x="298" y="623" fill="#edf0e9" font-family="Arial,sans-serif" font-size="15" font-weight="700">Monthly budgets</text><text x="298" y="644" fill="#858d85" font-family="Arial,sans-serif" font-size="10">Set a target and keep spending on track</text>
+  <g font-family="Arial,sans-serif" font-size="12" fill="#c8cdc5"><text x="298" y="687">Groceries</text><text x="1256" y="687">R 1 840 / R 3 500</text><rect x="298" y="700" width="1060" height="7" rx="4" fill="#292d29"/><rect x="298" y="700" width="557" height="7" rx="4" fill="#bef264"/><text x="298" y="740">Transport</text><text x="1256" y="740">R 1 120 / R 2 800</text><rect x="298" y="753" width="1060" height="7" rx="4" fill="#292d29"/><rect x="298" y="753" width="424" height="7" rx="4" fill="#7fc8ab"/></g>
+</svg>
